@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node -e \"const http=require('http'),fs=require('fs'),path=require('path');const root=path.resolve('.');const port=Number(process.env.PORT)||3000;const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.ico':'image/x-icon'};http.createServer((req,res)=>{let p;try{p=decodeURIComponent((req.url||'/').split('?')[0]);}catch{res.writeHead(400);return res.end('Bad Request');}if(p==='/')p='/index.html';if(p.split('/').some(seg=>seg.startsWith('.')&&seg!=='.'&&seg!=='..')){res.writeHead(403);return res.end('Forbidden');}const full=path.resolve(root,'.'+p);if(!full.startsWith(root+path.sep)){res.writeHead(403);return res.end('Forbidden');}fs.readFile(full,(err,data)=>{if(err){res.writeHead(404);return res.end('Not Found');}res.writeHead(200,{'Content-Type':mime[path.extname(full).toLowerCase()]||'application/octet-stream'});res.end(data);});}).listen(port,'0.0.0.0',()=>console.log('Road Safety Heroes static preview listening on http://0.0.0.0:'+port));\"",
     "start": "npm run dev",
-    "build": "echo Static site ready",
+    "build": "node -e \"const fs=require('fs'),path=require('path');const out='public';fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});for(const f of ['index.html','signs.html','quiz.html','about.html','style.css','script.js'])fs.copyFileSync(f,path.join(out,f));fs.cpSync('assets',path.join(out,'assets'),{recursive:true});console.log('Copied static site to public/');\"",
     "lint": "node --check script.js"
   }
 }
