@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Readiness Quiz — Road Safety Heroes</title>
+    <meta
+      name="description"
+      content="Take the Road Safety Heroes interactive quiz with instant explanations and print your certificate credited equally to CMR School, Kundapally and Powered by Oroindia.com."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="5" fill="#161f1e" />
+            <rect x="7" y="7" width="18" height="3.5" fill="#ffffff" />
+            <rect x="7" y="14.2" width="18" height="3.5" fill="#f2b418" />
+            <rect x="7" y="21.5" width="18" height="3.5" fill="#ffffff" />
+          </svg>
+          <span>Road Safety Heroes</span>
+        </a>
+
+        <nav class="site-nav" id="site-nav" data-site-nav aria-label="Primary">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="signs.html">Road Signs</a>
+          <a class="nav-link" href="quiz.html" aria-current="page">Quiz</a>
+          <a class="nav-link" href="about.html">About</a>
+        </nav>
+
+        <div class="header-action">
+          <a class="btn btn--primary btn--sm" href="index.html#safety-drill">Safety Drill</a>
+          <button
+            class="menu-toggle"
+            type="button"
+            data-menu-toggle
+            aria-controls="site-nav"
+            aria-expanded="false"
+            aria-label="Open navigation menu"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="curb-stripe--thin" aria-hidden="true"></div>
+    </header>
+
+    <main id="main-content">
+      <section class="page-banner">
+        <div class="container banner-split">
+          <div>
+            <p class="kicker">
+              <span>Assessment</span>
+              <span class="kicker-sep" aria-hidden="true">/</span>
+              <span>Signs &amp; Street Sense</span>
+            </p>
+            <h1 class="page-title">Test your road safety readiness.</h1>
+            <p class="lead">
+              Answer real sign and crossing questions with instant explanations, then add your name to print a Road Safety Hero certificate.
+            </p>
+          </div>
+
+          <div class="banner-metrics">
+            <div class="metric-cell">
+              <span class="metric-cell__label">Question pool</span>
+              <span class="metric-cell__val">12</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-cell__label">Keyboard keys</span>
+              <span class="metric-cell__val">1–4</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-cell__label">Best score</span>
+              <span class="metric-cell__val" data-stat-best>—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container quiz-shell">
+          <!-- Start Screen -->
+          <div class="quiz-panel" data-quiz-start>
+            <p class="kicker">Choose Your Round</p>
+            <h2 class="section-title">Ready to check your skills?</h2>
+            <p class="lead">Questions are shuffled every round across Road Signs, Pedestrian Crossings, and Riding &amp; Vehicles.</p>
+
+            <div class="quiz-mode-grid" role="group" aria-label="Quiz length">
+              <button class="quiz-mode-card" type="button" data-quiz-len="5" aria-pressed="true">
+                <strong>Quick Check · 5 Questions</strong>
+                <span>Ideal for a 2-minute classroom warm-up or revision round.</span>
+              </button>
+              <button class="quiz-mode-card" type="button" data-quiz-len="10" aria-pressed="false">
+                <strong>Full Drill · 10 Questions</strong>
+                <span>Covers almost every sign, signal, and safe riding rule.</span>
+              </button>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+              <span class="tabular" style="font-size:0.9rem;color:var(--ink-secondary);" data-quiz-best>Best score on this device: No run yet</span>
+              <button class="btn btn--primary" type="button" data-quiz-begin>Start Quiz →</button>
+            </div>
+          </div>
+
+          <!-- Active Question Screen -->
+          <div class="quiz-panel" data-quiz-active hidden>
+            <div class="quiz-progress-row">
+              <span class="tabular" data-q-count>Question 1 of 5</span>
+              <span class="tabular" data-q-score>Score: 0</span>
+            </div>
+            <div class="quiz-track" data-q-track></div>
+
+            <div class="quiz-question-head">
+              <div class="quiz-visual" data-q-visual></div>
+              <div>
+                <p class="quiz-q-cat" data-q-cat>Signs</p>
+                <h2 class="quiz-q-text" data-q-text>Question text loads here.</h2>
+              </div>
+            </div>
+
+            <div class="quiz-options" data-q-options></div>
+
+            <div class="quiz-explain" data-q-explain hidden aria-live="polite"></div>
+
+            <div class="quiz-next-row">
+              <button class="btn btn--tarmac" type="button" data-q-next hidden>Next question →</button>
+            </div>
+          </div>
+
+          <!-- Results & Printable Certificate -->
+          <div class="quiz-panel" data-quiz-results hidden>
+            <div class="no-print">
+              <p class="kicker">Round Complete</p>
+              <h2 class="section-title" data-res-grade>Road Safety Champion</h2>
+              <p class="lead" data-res-msg>Great awareness of road signs and safe crossing habits.</p>
+
+              <div class="results-summary">
+                <div class="metric-cell">
+                  <span class="metric-cell__label">Score</span>
+                  <span class="metric-cell__val" data-res-score>0 / 5</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-cell__label">Accuracy</span>
+                  <span class="metric-cell__val" data-res-pct>0%</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-cell__label">Action</span>
+                  <button class="btn btn--ghost btn--sm" type="button" data-quiz-retake style="margin-top:4px;">Retake quiz</button>
+                </div>
+              </div>
+
+              <div class="cert-controls">
+                <div class="field-group">
+                  <label for="certNameInput">Name on certificate</label>
+                  <input id="certNameInput" type="text" data-cert-name-input placeholder="Student name" maxlength="48" />
+                </div>
+                <div class="field-group">
+                  <label for="certClassInput">Class / Section (optional)</label>
+                  <input id="certClassInput" type="text" data-cert-class-input placeholder="e.g. Grade 7 · Section A" maxlength="40" />
+                </div>
+                <button class="btn btn--primary" type="button" data-print-cert>Print Certificate</button>
+              </div>
+            </div>
+
+            <div class="certificate" aria-label="Printable Road Safety Hero certificate">
+              <div class="curb-stripe" aria-hidden="true"></div>
+              <div class="certificate__body">
+                <p class="certificate__eyebrow">ROAD SAFETY HEROES · CERTIFICATE OF READINESS</p>
+                <h3 class="certificate__title">Awarded for Smart Road Sense</h3>
+                <p style="margin:0;color:var(--ink-secondary);">This recognises that</p>
+                <div class="certificate__name" data-cert-name>Road Safety Hero</div>
+                <p class="certificate__meta" data-cert-meta>Completed the Road Safety Heroes Quiz</p>
+                <div class="certificate__credits">
+                  <span class="certificate__credit">CMR School, Kundapally</span>
+                  <span class="certificate__divider" aria-hidden="true"></span>
+                  <span class="certificate__credit">Powered by Oroindia.com</span>
+                </div>
+              </div>
+              <div class="curb-stripe--thin" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="curb-stripe" aria-hidden="true"></div>
+      <div class="container footer-inner">
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="5" fill="#222e2c" stroke="#334341" />
+            <rect x="7" y="7" width="18" height="3.5" fill="#ffffff" />
+            <rect x="7" y="14.2" width="18" height="3.5" fill="#f2b418" />
+            <rect x="7" y="21.5" width="18" height="3.5" fill="#ffffff" />
+          </svg>
+          <span>Road Safety Heroes</span>
+        </a>
+
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="signs.html">Road Signs</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+
+      <div class="container footer-credits">
+        <div class="footer-credit-item">
+          <span>CMR School, Kundapally</span>
+        </div>
+        <div class="credit-divider" aria-hidden="true"></div>
+        <div class="footer-credit-item">
+          <a href="https://oroindia.com" rel="noopener noreferrer">Powered by Oroindia.com</a>
+        </div>
+      </div>
+
+      <p class="container footer-note">
+        Best scores are stored locally on your device. Press keys 1–4 during the quiz to pick answers faster.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

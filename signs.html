@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Road Signs Flip Deck — Road Safety Heroes</title>
+    <meta
+      name="description"
+      content="Flip all 12 Indian road safety signs to learn regulatory, cautionary, mandatory, and informatory rules. Presented equally by CMR School, Kundapally and Powered by Oroindia.com."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="5" fill="#161f1e" />
+            <rect x="7" y="7" width="18" height="3.5" fill="#ffffff" />
+            <rect x="7" y="14.2" width="18" height="3.5" fill="#f2b418" />
+            <rect x="7" y="21.5" width="18" height="3.5" fill="#ffffff" />
+          </svg>
+          <span>Road Safety Heroes</span>
+        </a>
+
+        <nav class="site-nav" id="site-nav" data-site-nav aria-label="Primary">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="signs.html" aria-current="page">Road Signs</a>
+          <a class="nav-link" href="quiz.html">Quiz</a>
+          <a class="nav-link" href="about.html">About</a>
+        </nav>
+
+        <div class="header-action">
+          <a class="btn btn--primary btn--sm" href="index.html#safety-drill">Safety Drill</a>
+          <button
+            class="menu-toggle"
+            type="button"
+            data-menu-toggle
+            aria-controls="site-nav"
+            aria-expanded="false"
+            aria-label="Open navigation menu"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="curb-stripe--thin" aria-hidden="true"></div>
+    </header>
+
+    <main id="main-content">
+      <section class="page-banner">
+        <div class="container banner-split">
+          <div>
+            <p class="kicker">
+              <span>Sign-Flip Deck</span>
+              <span class="kicker-sep" aria-hidden="true">/</span>
+              <span>Indian Road Signs</span>
+            </p>
+            <h1 class="page-title">Learn every sign by shape, colour, and rule.</h1>
+            <p class="lead">
+              Click or press Enter on any card to flip it over. Use Recall Mode to hide the title on the front and practise recognising signs from shape alone.
+            </p>
+          </div>
+
+          <div class="banner-metrics" aria-label="Study deck summary">
+            <div class="metric-cell">
+              <span class="metric-cell__label">Total signs</span>
+              <span class="metric-cell__val">12</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-cell__label">Categories</span>
+              <span class="metric-cell__val">3</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-cell__label">Mastered</span>
+              <span class="metric-cell__val" data-stat-mastered>0 / 12</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="signs-toolbar">
+            <div class="segmented" role="group" aria-label="Filter road signs by category">
+              <button class="seg-btn" type="button" data-sign-filter="all" aria-pressed="true">All Signs (12)</button>
+              <button class="seg-btn" type="button" data-sign-filter="regulatory" aria-pressed="false">Regulatory (4)</button>
+              <button class="seg-btn" type="button" data-sign-filter="cautionary" aria-pressed="false">Cautionary (4)</button>
+              <button class="seg-btn" type="button" data-sign-filter="mandatory" aria-pressed="false">Mandatory &amp; Info (4)</button>
+            </div>
+
+            <div class="signs-toolbar__right">
+              <label class="sr-only" for="sign-search">Search road signs</label>
+              <input
+                class="search-field"
+                id="sign-search"
+                type="search"
+                data-sign-search
+                placeholder="Search sign or rule…"
+              />
+
+              <div class="segmented" role="group" aria-label="Card display mode">
+                <button class="seg-btn" type="button" data-sign-view="grid" aria-pressed="true">Grid</button>
+                <button class="seg-btn" type="button" data-sign-view="focus" aria-pressed="false">Focus Card</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="signs-subbar">
+            <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+              <label class="toggle-label">
+                <input type="checkbox" data-recall-toggle />
+                <span>Recall Mode (hide names until flipped)</span>
+              </label>
+              <span data-signs-count>Showing 12 of 12 road signs</span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn--ghost btn--sm" type="button" data-flip-all>Flip all</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-reset-flips>Show fronts</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-shuffle-signs>Shuffle</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-reset-mastered>Reset mastered</button>
+            </div>
+          </div>
+
+          <div class="sign-grid" data-signs-grid></div>
+
+          <div class="focus-deck" data-focus-wrap hidden>
+            <div data-focus-mount></div>
+            <div class="focus-controls">
+              <button class="btn btn--outline btn--sm" type="button" data-focus-prev>← Previous</button>
+              <span class="tabular" data-focus-pos>Card 1 of 12</span>
+              <button class="btn btn--outline btn--sm" type="button" data-focus-next>Next →</button>
+            </div>
+          </div>
+
+          <div class="empty-state" data-signs-empty hidden>
+            No road signs match your search. Clear the filter or search box to view all 12 cards.
+          </div>
+        </div>
+      </section>
+
+      <!-- Road Sign Shape Key -->
+      <section class="section section--surface">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head__copy">
+              <p class="kicker">Quick Memory Rule</p>
+              <h2 class="section-title">Read the shape before the picture</h2>
+              <p class="lead">
+                Even in heavy rain or fog, Indian road signs tell you the type of message purely from their outer silhouette.
+              </p>
+            </div>
+          </div>
+
+          <div class="shape-key">
+            <div class="shape-item">
+              <svg viewBox="0 0 60 60" aria-hidden="true">
+                <circle cx="30" cy="30" r="24" fill="#ffffff" stroke="#bf2620" stroke-width="6" />
+              </svg>
+              <div>
+                <h3>Circle or Octagon = Order</h3>
+                <p>Mandatory laws you must obey: Stop, No Entry, No Horn, or blue compulsory directions like Cycle Track.</p>
+              </div>
+            </div>
+
+            <div class="shape-item">
+              <svg viewBox="0 0 60 60" aria-hidden="true">
+                <polygon points="30,6 55,52 5,52" fill="#ffffff" stroke="#bf2620" stroke-width="5.5" stroke-linejoin="round" />
+              </svg>
+              <div>
+                <h3>Triangle = Warning</h3>
+                <p>Alerts you to hazards ahead so you slow down early: School Ahead, Pedestrian Crossing, Speed Breaker, or Curve.</p>
+              </div>
+            </div>
+
+            <div class="shape-item">
+              <svg viewBox="0 0 60 60" aria-hidden="true">
+                <rect x="6" y="6" width="48" height="48" rx="5" fill="#0b4f9c" stroke="#161f1e" stroke-width="2" />
+                <rect x="11" y="11" width="38" height="38" rx="2.5" fill="none" stroke="#ffffff" stroke-width="2.5" />
+              </svg>
+              <div>
+                <h3>Square or Rectangle = Info</h3>
+                <p>Shares helpful locations and guidance along your route such as Pedestrian Crossing spots or Hospital Ahead.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="curb-stripe" aria-hidden="true"></div>
+      <div class="container footer-inner">
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="5" fill="#222e2c" stroke="#334341" />
+            <rect x="7" y="7" width="18" height="3.5" fill="#ffffff" />
+            <rect x="7" y="14.2" width="18" height="3.5" fill="#f2b418" />
+            <rect x="7" y="21.5" width="18" height="3.5" fill="#ffffff" />
+          </svg>
+          <span>Road Safety Heroes</span>
+        </a>
+
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="signs.html">Road Signs</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+
+      <div class="container footer-credits">
+        <div class="footer-credit-item">
+          <span>CMR School, Kundapally</span>
+        </div>
+        <div class="credit-divider" aria-hidden="true"></div>
+        <div class="footer-credit-item">
+          <a href="https://oroindia.com" rel="noopener noreferrer">Powered by Oroindia.com</a>
+        </div>
+      </div>
+
+      <p class="container footer-note">
+        Mastered cards are saved locally in your browser. Tip: press Left/Right arrow keys in Focus Card mode.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
